@@ -1,0 +1,259 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#071420;
+    color:white;
+}
+
+/* ================= HEADER ================= */
+
+header{
+    background:#0b2235;
+    padding:20px 60px;
+    box-shadow:0 4px 15px rgba(0,0,0,.4);
+}
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:bold;
+    color:#00d9ff;
+}
+
+.logo span{
+    color:white;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:35px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    transition:.3s;
+}
+
+nav ul li a:hover{
+    color:#00d9ff;
+}
+
+/* ================= PAGE ================= */
+
+.container{
+    width:92%;
+    margin:40px auto;
+}
+
+.container h1{
+    text-align:center;
+    color:#00d9ff;
+    font-size:42px;
+    margin-bottom:40px;
+}
+
+/* ================= CARDS ================= */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+    margin-bottom:40px;
+}
+
+.card{
+    background:#10263b;
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 0 20px rgba(0,217,255,.15);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 0 25px rgba(0,217,255,.35);
+}
+
+.card h2{
+    margin-bottom:15px;
+    font-size:22px;
+}
+
+.card h1{
+    font-size:50px;
+}
+
+.total{
+    border-top:6px solid #00d9ff;
+}
+
+.high{
+    border-top:6px solid #ff4444;
+}
+
+.medium{
+    border-top:6px solid #ffb400;
+}
+
+.low{
+    border-top:6px solid #00ff88;
+}
+
+/* ================= CHART SECTION ================= */
+
+.chart-container{
+    background:#10263b;
+    padding:30px;
+    border-radius:15px;
+    margin-bottom:35px;
+    box-shadow:0 0 20px rgba(0,217,255,.15);
+}
+
+.chart-container h2{
+    color:#00d9ff;
+    margin-bottom:20px;
+    text-align:center;
+}
+
+.chart-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+}
+
+.chart-box{
+    background:#071420;
+    border-radius:12px;
+    padding:20px;
+}
+
+/* ================= INFO ================= */
+
+.info{
+    background:#10263b;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 0 20px rgba(0,217,255,.15);
+}
+
+.info h2{
+    color:#00d9ff;
+    margin-bottom:15px;
+}
+
+.info p{
+    line-height:30px;
+    font-size:18px;
+}
+
+/* ================= FOOTER BUTTON ================= */
+
+.back-btn{
+    text-align:center;
+    margin-top:40px;
+}
+
+.back-btn a{
+    text-decoration:none;
+}
+
+.back-btn button{
+    padding:15px 35px;
+    background:#00d9ff;
+    border:none;
+    border-radius:10px;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.back-btn button:hover{
+    box-shadow:0 0 20px #00d9ff;
+    transform:scale(1.05);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:1000px){
+
+.cards{
+    grid-template-columns:repeat(2,1fr);
+}
+
+.chart-grid{
+    grid-template-columns:1fr;
+}
+
+}
+
+@media(max-width:700px){
+
+.cards{
+    grid-template-columns:1fr;
+}
+
+.container h1{
+    font-size:32px;
+}
+
+header{
+    padding:20px;
+}
+
+nav{
+    flex-direction:column;
+    gap:20px;
+}
+
+nav ul{
+    flex-wrap:wrap;
+    justify-content:center;
+}
+/* ================= Footer ================= */
+
+footer{
+
+margin-top:60px;
+
+background:#05111b;
+
+padding:30px;
+
+text-align:center;
+
+border-top:2px solid #00d9ff;
+
+}
+
+.footer-content h3{
+
+color:#00d9ff;
+
+margin-bottom:10px;
+
+font-size:28px;
+
+}
+
+.footer-content p{
+
+margin:8px 0;
+
+color:#d6e5ef;
+
+}
+}

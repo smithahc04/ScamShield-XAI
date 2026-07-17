@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>ScamShield XAI - Investigation</title>
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='css/investigate.css') }}">
+</head>
+
+
+<body>
+
+<header>
+
+    <nav>
+
+        <div class="logo">
+            🛡 ScamShield <span>XAI</span>
+        </div>
+
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/investigate">Investigate</a></li>
+            <li><a href="/history">History</a></li>
+            <li><a href="/analytics">Analytics</a></li>
+            <li><a href="/knowledge">Knowledge Base</a></li>
+        </ul>
+
+    </nav>
+
+</header>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>Threat Investigation Center</h1>
+
+        <p>
+            Analyze suspicious Emails, SMS, WhatsApp messages,
+            URLs and screenshots using Explainable AI.
+        </p>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            <label>Paste suspicious message</label>
+
+            <textarea
+                name="message"
+                rows="8"
+                placeholder="Paste suspicious Email / SMS / WhatsApp / URL here..."></textarea>
+
+            <h2>OR</h2>
+
+            <label>Upload Screenshot</label>
+
+            <input
+                type="file"
+                name="image"
+                accept=".png,.jpg,.jpeg">
+
+            <button type="submit">
+
+                🚀 Analyze Threat
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+<!-- Loading Screen -->
+
+<div id="loading-screen" class="loading-screen">
+
+    <div class="loader-box">
+
+        <div class="shield">
+            🛡
+        </div>
+
+        <h2>ScamShield-XAI</h2>
+
+        <p id="loading-text">
+            Initializing AI...
+        </p>
+
+        <div class="spinner"></div>
+
+    </div>
+
+</div>
+
+<script>
+
+const form = document.querySelector("form");
+
+const loading = document.getElementById("loading-screen");
+
+const loadingText = document.getElementById("loading-text");
+
+const messages = [
+
+"🤖 Initializing AI Model...",
+
+"🌐 Checking URLs...",
+
+"📧 Scanning Email...",
+
+"💬 Detecting WhatsApp Scam...",
+
+"🧠 Generating Explainable AI Report..."
+
+];
+
+let i = 0;
+
+form.addEventListener("submit", function(){
+
+loading.style.display = "flex";
+
+const interval = setInterval(()=>{
+
+loadingText.innerHTML = messages[i];
+
+i++;
+
+if(i>=messages.length){
+
+clearInterval(interval);
+
+}
+
+},500);
+
+});
+
+</script>
+{% include "footer.html" %}
+</body>
+</html>

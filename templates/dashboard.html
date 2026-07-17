@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Threat Report</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+</head>
+
+<body>
+
+<header>
+
+<nav>
+
+<div class="logo">
+
+🛡 ScamShield <span>XAI</span>
+
+</div>
+
+<ul>
+
+<li><a href="/">Home</a></li>
+
+<li><a href="/investigate">Investigate</a></li>
+
+<li><a href="/history">History</a></li>
+
+<li><a href="/analytics">Analytics</a></li>
+
+<li><a href="/knowledge">Knowledge Base</a></li>
+
+</ul>
+
+</nav>
+
+</header>
+
+<div class="container">
+
+<div class="title">
+
+<h1>Threat Analysis Report</h1>
+
+</div>
+
+<div class="main-card">
+
+<div class="level">
+
+<h2>Threat Level</h2>
+
+{% if result.level=="HIGH" %}
+
+<h1 class="high">🔴 HIGH</h1>
+
+{% elif result.level=="MEDIUM" %}
+
+<h1 class="medium">🟡 MEDIUM</h1>
+
+{% else %}
+
+<h1 class="low">🟢 LOW</h1>
+
+{% endif %}
+
+<h2 style="margin-top:20px;">
+
+Risk Score : {{ result.score }}%
+
+</h2>
+
+<div class="progress">
+
+<div class="progress-bar" style="width: {{ result.score }}%;">
+
+{{ result.score }}%
+
+</div>
+
+</div>
+
+</div>
+
+<div class="section">
+
+<h2>🧠 Why AI Flagged This</h2>
+
+<ul>
+
+{% for reason in result.reasons %}
+
+<li>{{ reason }}</li>
+
+{% endfor %}
+
+</ul>
+
+</div>
+
+<div class="section">
+
+<h2>🛡 Recommended Actions</h2>
+
+<div class="actions">
+
+{% if result.level=="HIGH" %}
+
+<div class="action-card">🚫 Do NOT click any links.</div>
+
+<div class="action-card">🔒 Never share OTP, PIN or Password.</div>
+
+<div class="action-card">📧 Block and report the sender.</div>
+
+<div class="action-card">🔑 Change your password if you interacted with the scam.</div>
+
+<div class="action-card">🏦 Contact your bank immediately if financial details were shared.</div>
+
+{% elif result.level=="MEDIUM" %}
+
+<div class="action-card">⚠ Verify the sender before responding.</div>
+
+<div class="action-card">🌐 Visit only official websites.</div>
+
+<div class="action-card">📎 Avoid downloading unknown attachments.</div>
+
+<div class="action-card">🔍 Double-check suspicious requests.</div>
+
+{% else %}
+
+<div class="action-card">✅ Message appears relatively safe.</div>
+
+<div class="action-card">🛡 Stay alert for future scams.</div>
+
+<div class="action-card">🔄 Keep your software updated.</div>
+
+<div class="action-card">📚 Continue following cybersecurity best practices.</div>
+
+{% endif %}
+
+</div>
+
+</div>
+
+<div class="buttons">
+
+<a href="/investigate">
+
+<button>
+
+Analyze Another Threat
+
+</button>
+
+</a>
+
+<a href="/download">
+
+<button>
+
+📄 Download PDF Report
+
+</button>
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+{% include "footer.html" %}
+</body>
+
+</html>

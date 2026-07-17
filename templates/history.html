@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <title>Investigation History</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/history.css') }}">
+
+</head>
+
+<body>
+
+<header>
+
+<nav>
+
+<div class="logo">
+
+🛡 ScamShield <span>XAI</span>
+
+</div>
+
+<ul>
+
+<li><a href="/">Home</a></li>
+
+<li><a href="/investigate">Investigate</a></li>
+
+<li><a href="/history">History</a></li>
+<li><a href="/analytics">Analytics</a></li>
+<li><a href="/knowledge">Knowledge Base</a></li>
+
+</ul>
+
+</nav>
+
+</header>
+
+<div class="container">
+
+<h1>Investigation History</h1>
+
+<table>
+
+<tr>
+
+<th>ID</th>
+
+<th>Threat</th>
+
+<th>Risk</th>
+
+<th>AI Confidence</th>
+
+<th>Date</th>
+
+</tr>
+
+{% for row in history %}
+
+<tr>
+
+<td>{{ row[0] }}</td>
+
+<td>{{ row[2] }}</td>
+
+<td>{{ row[3] }}%</td>
+
+<td>{{ row[4] }}%</td>
+
+<td>{{ row[5] }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<div class="buttons">
+
+<a href="/">
+
+<button>
+
+🏠 Home
+
+</button>
+
+</a>
+
+<a href="/investigate">
+
+<button>
+
+🔍 New Investigation
+
+</button>
+
+</a>
+
+</div>
+
+</div>
+{% include "footer.html" %}
+</body>
+
+</html>
